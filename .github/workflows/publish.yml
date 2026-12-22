@@ -1,0 +1,65 @@
+name: Publish @parttimeklselangor
+on:
+  schedule:
+    # 01:00-13:00 UTC = 09:00-21:00 MYT (13 hourly slots)
+    - cron: '0 1-13 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (render + print payloads only, no posting)'
+        type: boolean
+        default: false
+      slot_mode:
+        description: 'Slot mode'
+        type: choice
+        options: [auto, peak, off-peak, all]
+        default: auto
+      max_per_run:
+        description: 'Max jobs per slot (1-3)'
+        type: string
+        default: '2'
+
+concurrency:
+  group: parttimeklselangor-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-color-emoji
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Resolve slot mode (MYT)
+        id: slot
+        run: |
+          H=$(( (10#$(date -u +%H) + 8) % 24 ))
+          MODE="${{ inputs.slot_mode }}"
+          [ -z "$MODE" ] && MODE=auto
+          if [ "$MODE" = "auto" ]; then
+            # peak: 12:00-13:59 and 18:00-21:59 MYT (covers lunch & evening peaks)
+            # off-peak: 09:00-11:59 and 14:00-17:59 MYT
+            if { [ "$H" -ge 12 ] && [ "$H" -le 13 ]; } || { [ "$H" -ge 18 ] && [ "$H" -le 21 ]; }; then MODE=peak; else MODE=off-peak; fi
+          fi
+          echo "MYT hour: $H -> slot mode: $MODE"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+      - name: Publish
+        run: node post.mjs ${{ inputs.dry_run && '--dry' || '' }}
+        env:
+          SLOT_MODE: ${{ steps.slot.outputs.mode }}
+          MAX_PER_RUN: ${{ inputs.max_per_run || '2' }}
+          SHEET_ID: ${{ vars.SHEET_ID || secrets.SHEET_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}

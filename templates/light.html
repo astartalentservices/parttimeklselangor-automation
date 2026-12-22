@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Theme Light — Clean Modern Light</title>
+<style>
+@font-face{font-family:'Montserrat';src:url('../assets/fonts/Montserrat-VariableFont_wght.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:'Plus Jakarta Sans';src:url('../assets/fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');font-weight:200 800;font-style:normal;font-display:block}
+@font-face{font-family:'Noto Sans SC';src:url('../assets/fonts/NotoSansSC-GB-Variable.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:block}
+.content>*,.card>*,.body>*,.pay,.apply,.rows,.tiles,.row,.tile{flex-shrink:0}
+</style>
+<style>
+html,body{margin:0;padding:0;background:#F8FAFC}
+*{box-sizing:border-box}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F8FAFC;color:#0B1D35;font-family:'Plus Jakarta Sans','Noto Sans SC',sans-serif}
+.blob{position:absolute;border-radius:50%}
+.card{position:absolute;left:56px;right:56px;top:252px;bottom:250px;background:#fff;border:2px solid #E5EAF0;border-radius:48px;box-shadow:0 30px 70px rgba(11,29,53,.10);overflow:hidden;display:flex;flex-direction:column}
+.head{background:#0B1D35;padding:38px 52px 40px;color:#fff;position:relative}
+.head:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:#C9A84C}
+.top{display:flex;align-items:center;justify-content:space-between}
+.badges{display:flex;gap:14px}
+.badge{font-family:'Montserrat';font-weight:800;font-size:24px;letter-spacing:2.5px;padding:13px 24px;border-radius:999px;display:flex;align-items:center;white-space:nowrap}
+.badge.teal{background:#0F766E;color:#fff}
+body.classA .badge.teal{background:#C9A84C;color:#0B1D35}
+.badge.line{border:2px solid rgba(255,255,255,.45);color:#fff}
+h1{font-family:'Montserrat';font-weight:800;font-size:72px;line-height:1.08;margin:26px 0 0;letter-spacing:-1.5px;color:#fff;overflow-wrap:anywhere}
+h1 span{display:block;color:#E8D9A8}
+body.classB h1 span{color:#fff}
+
+.body{padding:36px 52px 0;display:flex;flex-direction:column;flex:1;min-height:0}
+.payrow{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.pay{background:#0B1D35;color:#fff;border-radius:26px;padding:20px 36px 24px;white-space:nowrap}
+.pay .lbl{font-family:'Montserrat';font-weight:800;font-size:21px;letter-spacing:4px;color:#C9A84C}
+.pay .amt{font-family:'Montserrat';font-weight:900;font-size:92px;line-height:1;letter-spacing:-3px;margin-top:4px}
+.pay .amt small{font-size:42px;font-weight:800;letter-spacing:0;margin-left:8px;color:#E6EBF1}
+.side{text-align:right;min-width:0}
+.side .t{font-family:'Montserrat';font-weight:800;font-size:22px;letter-spacing:2px;color:#0F766E;background:#E6F3F1;border-radius:14px;padding:12px 20px;display:inline-block}
+.side .t:empty{display:none}
+.side .h{margin-top:12px;font-size:22px;color:#6B7A8D;font-weight:600}
+
+.rows{margin-top:26px;display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:26px;padding:14px 0;border-bottom:2px solid #EEF2F6}
+.row:first-child{padding-top:0}
+.row:last-child{border-bottom:none}
+.ic{flex:0 0 64px;width:64px;height:64px;border-radius:18px;background:#F0F4F8;display:flex;align-items:center;justify-content:center}
+.ic svg{width:34px;height:34px;stroke:#0B1D35;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tx{min-width:0;flex:1}
+.tx .l{font-size:21px;letter-spacing:3px;color:#6B7A8D;font-weight:700;text-transform:uppercase}
+.tx .v{font-size:35px;font-weight:700;color:#0B1D35;margin-top:3px;line-height:1.25;overflow-wrap:anywhere}
+
+.apply{margin-top:22px;background:#0F766E;border-radius:26px;padding:20px 34px;display:flex;align-items:center;gap:26px;color:#fff}
+.wa{flex:0 0 80px;width:80px;height:80px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.wa svg{width:46px;height:46px;fill:#0F766E}
+.apply .l{font-family:'Montserrat';font-weight:800;font-size:23px;letter-spacing:3px;color:#CDEBE7}
+.apply .v{font-family:'Montserrat';font-weight:800;font-size:42px;margin-top:3px;overflow-wrap:anywhere}
+
+.disc{display:none;margin-top:18px;background:#F8FAFC;border:2px dashed #D5DDE6;border-radius:18px;padding:14px 20px;font-family:'Noto Sans SC','Plus Jakarta Sans',sans-serif;font-size:23px;line-height:1.45;color:#6B7A8D;text-align:center}
+body.classB .disc{display:block}
+.cta{margin-top:auto;text-align:center;font-size:26px;color:#6B7A8D;font-weight:600;padding:14px 0 22px}
+.cta b{color:#0B1D35;font-weight:800}
+.hide{display:none!important}
+</style></head>
+<body>
+<div id="s">
+  <div class="blob" style="width:520px;height:520px;right:-220px;top:-200px;background:rgba(201,168,76,.14)"></div>
+  <div class="blob" style="width:460px;height:460px;left:-220px;bottom:-180px;background:rgba(15,118,110,.08)"></div>
+
+  <div class="card" id="fit">
+    <div class="head">
+      <div class="top">
+        <div class="badge teal" id="classBadge">KL/SELANGOR JOB INTEL</div>
+        <div class="badge line" id="area">SELANGOR</div>
+      </div>
+      <h1 id="title"></h1>
+    </div>
+
+    <div class="body">
+      <div class="payrow">
+        <div class="pay">
+          <div class="lbl">PAY RATE</div>
+          <div class="amt" id="pay"></div>
+        </div>
+        <div class="side">
+          <div class="t" id="payTag"></div>
+          <div class="h">@parttimeklselangor</div>
+        </div>
+      </div>
+
+      <div class="rows" id="rows"></div>
+
+      <div class="apply">
+        <div class="wa"><svg viewBox="0 0 24 24"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg></div>
+        <div>
+          <div class="l">APPLY VIA WHATSAPP</div>
+          <div class="v" id="contact"></div>
+        </div>
+      </div>
+
+      <div class="disc">整理自公开网络，接单前请自行核实薪资与细节，<br>切勿提前汇款或交押金。</div>
+      <div class="cta">Follow <b>@parttimeklselangor</b> for daily KL/Selangor jobs</div>
+    </div>
+  </div>
+</div>
+<script src="common.js"></script>
+</body></html>

@@ -1,0 +1,16 @@
+{
+  "name": "parttimeklselangor-automation",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dry": "node post.mjs --dry",
+    "post": "node post.mjs",
+    "refresh-threads-token": "node refresh_threads_token.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}
