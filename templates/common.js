@@ -60,7 +60,7 @@ window.renderJob = async function (job) {
 // Auto-fit: shrink text if content overflows the safe area or any text clips horizontally.
 function fitContent() {
   const root = document.getElementById('fit');
-  const targets = [...root.querySelectorAll('h1, .tx .v, .amt, .apply .v, .disc, .kicker, .side .t')];
+  const targets = [...root.querySelectorAll('h1, .tx .v, .amt, .apply .v, .kicker, .side .t')];
   const base = new Map(targets.map(e => [e, parseFloat(getComputedStyle(e).fontSize)]));
   const smalls = [...root.querySelectorAll('.amt small')].map(e => [e, parseFloat(getComputedStyle(e).fontSize)]);
   let scale = 1;
