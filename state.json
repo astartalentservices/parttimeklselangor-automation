@@ -287,6 +287,16 @@
         "media": "18504300037109405",
         "theme": "light"
       }
+    },
+    "B-20261224-15": {
+      "igError": "IG media_publish failed: HTTP 400 {\"message\":\"Media ID is not available\",\"code\":9007,\"type\":\"OAuthException\",\"error_subcode\":2207027,\"is_transient\":false,\"error_user_msg\":\"The media is not ready to be published. Please wait a moment.\",\"error_user_title\":\"Cannot publish\",\"fbtrace_id\":\"A3JIA1uj9dpfmbKsgdaD6AM\"}"
+    },
+    "B-20261224-16": {
+      "ig": {
+        "at": "2026-12-25 21:51 MYT",
+        "media": "18113307770576490",
+        "theme": "light"
+      }
     }
   }
 }
