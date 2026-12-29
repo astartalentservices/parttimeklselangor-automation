@@ -215,7 +215,7 @@ async function threadsCreate(params) {
 }
 
 function threadsText(j) {
-  const lines = [`🔥 ASTAR DIRECT${j.area ? ' · ' + j.area.toUpperCase() : ''}`, '', j.title, ''];
+  const lines = [`🔥 KL/SELANGOR JOB INTEL${j.area ? ' · ' + j.area.toUpperCase() : ''}`, '', j.title, ''];
   if (j.pay) lines.push(`💰 Pay: ${j.pay}`);
   if (j.venue) lines.push(`📍 Venue: ${j.venue}`);
   if (j.date) lines.push(`📅 Date: ${j.date}`);
@@ -227,7 +227,7 @@ function threadsText(j) {
   return lines.join('\n').replace(/#/g, '');
 }
 function threadsReplyText(link) {
-  return `Interested in more ASTAR Direct part-time jobs? Check our upcoming jobs here: ${link}`;
+  return `Interested in more part-time jobs? Check our upcoming jobs here: ${link}`;
 }
 
 async function waitUrl(url) {

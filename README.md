@@ -3,7 +3,7 @@
 Reads the **PartTimeKLSelangor — Daily Posting Queue** Google Sheet, renders 9:16 (1080x1920) job cards in 3 rotating themes (Dark / Light / Navy), and publishes through the **official** Meta APIs only:
 
 - **IG Story** — Instagram Graph API v21.0 (Class A + Class B)
-- **Threads** — Threads API v1.0 (graph.threads.net) — **Class A (ASTAR Direct) only**. Class B is hard-blocked from Threads even if the row says YES.
+- **Threads** — Threads API v1.0 (graph.threads.net) — **Class A only**. Class B is hard-blocked from Threads even if the row says YES. Story cards and Threads posts for both classes use the **KL/SELANGOR JOB INTEL** badge.
 
 Runs on GitHub Actions for free (13 hourly slots, 9:00 AM–9:00 PM MYT). No paid services.
 
