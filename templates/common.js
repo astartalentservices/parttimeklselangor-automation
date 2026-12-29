@@ -26,7 +26,7 @@ window.renderJob = async function (job) {
   const isB = String(job.cls).toUpperCase() === 'B';
   document.body.classList.toggle('classB', isB);
   document.body.classList.toggle('classA', !isB);
-  document.getElementById('classBadge').textContent = isB ? 'KL/SELANGOR JOB INTEL' : 'ASTAR DIRECT';
+  document.getElementById('classBadge').textContent = 'KL/SELANGOR JOB INTEL';
   document.getElementById('area').textContent = String(job.area || 'KL').toUpperCase();
   document.getElementById('title').innerHTML = titleHtml(job.title);
   document.getElementById('pay').innerHTML = payHtml(job.pay);
